@@ -524,12 +524,14 @@ process.stdin.on('end', async () => {
     }
   }
 
-  // Caveman 5.x levels, plus the older names it still maps forward
-  // (lite/full -> caveman, ultra -> ultracave, wenyan* -> megacave).
+  // Heads show intensity (1 lite, 2 full, 3 ultra); a scroll marks classical
+  // Chinese. Caveman 5.x ids: caveman = full, ultracave = ultra, megacave =
+  // wenyan-full. Pre-5.x names keep their old head count.
   const CAVEMAN_BADGES = {
-    caveman: '🗿', lite: '🗿', full: '🗿',
-    ultracave: '🗿🔥', ultra: '🗿🔥',
-    megacave: '🗿📜', wenyan: '🗿📜', 'wenyan-lite': '🗿📜', 'wenyan-full': '🗿📜', 'wenyan-ultra': '🗿📜',
+    lite: '🗿', full: '🗿🗿', caveman: '🗿🗿',
+    ultra: '🗿🗿🗿', ultracave: '🗿🗿🗿',
+    'wenyan-lite': '🗿📜', wenyan: '🗿🗿📜', 'wenyan-full': '🗿🗿📜', megacave: '🗿🗿📜',
+    'wenyan-ultra': '🗿🗿🗿📜',
   };
   const cavemanBadge = Object.prototype.hasOwnProperty.call(CAVEMAN_BADGES, cavemanMode) ? CAVEMAN_BADGES[cavemanMode] : '';
 
